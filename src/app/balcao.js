@@ -1,11 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Linking, Pressable, StyleSheet, Text, Vibration, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useFocusEffect } from 'expo-router';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import { useKeepAwake } from 'expo-keep-awake';
 import { useApp } from '../state/app';
-import { Aviso, Botao, Campo, Janela } from '../ui/componentes';
+import { Aviso, Botao, Bordas, Campo, Janela } from '../ui/componentes';
 import { SyncBadge } from '../ui/SyncBadge';
 import { cores, espaco } from '../ui/tema';
 import { protegida } from '../ui/protegida';
@@ -127,7 +126,7 @@ function Balcao() {
   const podeUsarCamera = permissao?.granted;
 
   return (
-    <SafeAreaView style={est.tela} edges={['top', 'bottom']}>
+    <Bordas fundo={cores.superficie}>
       <View style={est.topo}>
         <View style={{ flex: 1 }}>
           <Text style={est.topoTitulo} numberOfLines={1}>{catalogo.aparelho.nome}</Text>
@@ -186,12 +185,11 @@ function Balcao() {
       </Janela>
 
       {resultado ? <Resultado r={resultado} aoFechar={fechar} /> : null}
-    </SafeAreaView>
+    </Bordas>
   );
 }
 
 const est = StyleSheet.create({
-  tela: { flex: 1, backgroundColor: '#111' },
   topo: { flexDirection: 'row', alignItems: 'center', gap: espaco(3), paddingHorizontal: espaco(4), paddingVertical: espaco(3), backgroundColor: cores.superficie },
   topoTitulo: { fontSize: 19, fontWeight: '800', color: cores.texto },
   topoSub: { fontSize: 13, color: cores.suave, marginTop: 2 },

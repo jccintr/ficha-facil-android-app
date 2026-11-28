@@ -2,11 +2,26 @@ import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, Text, Text
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { cores, espaco } from './tema';
 
+/**
+ * O app desenha por baixo da barra de status (edge-to-edge): a faixa de cima ganha a cor do cabeçalho (ou do fundo,
+ * em tela sem cabeçalho) e a de baixo, a do fundo.
+ */
+export function Bordas({ topo = cores.superficie, fundo = cores.fundo, children }) {
+  return (
+    <SafeAreaView style={{ flex: 1, backgroundColor: topo }} edges={['top']}>
+      <SafeAreaView style={{ flex: 1, backgroundColor: fundo }} edges={['bottom']}>
+        {children}
+      </SafeAreaView>
+    </SafeAreaView>
+  );
+}
+
 export function Tela({ titulo, subtitulo, direita, children, rolar = true, voltar }) {
   const Corpo = rolar ? ScrollView : View;
+  const temCabecalho = Boolean(titulo || voltar);
   return (
-    <SafeAreaView style={s.tela} edges={['top', 'bottom']}>
-      {(titulo || voltar) && (
+    <Bordas topo={temCabecalho ? cores.superficie : cores.fundo}>
+      {temCabecalho && (
         <View style={s.cabecalho}>
           {voltar && (
             <Pressable onPress={voltar} hitSlop={12} style={s.voltar} accessibilityLabel="Voltar">
@@ -23,7 +38,7 @@ export function Tela({ titulo, subtitulo, direita, children, rolar = true, volta
       <Corpo style={{ flex: 1 }} contentContainerStyle={rolar ? s.conteudo : undefined} keyboardShouldPersistTaps="handled">
         {children}
       </Corpo>
-    </SafeAreaView>
+    </Bordas>
   );
 }
 
@@ -131,7 +146,6 @@ export function Janela({ visivel, titulo, children, aoFechar }) {
 }
 
 export const s = StyleSheet.create({
-  tela: { flex: 1, backgroundColor: cores.fundo },
   cabecalho: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: espaco(4), paddingVertical: espaco(3), backgroundColor: cores.superficie, borderBottomWidth: 1, borderColor: cores.borda, gap: espaco(3) },
   voltar: { paddingRight: espaco(1) },
   voltarTexto: { fontSize: 34, lineHeight: 34, color: cores.texto },

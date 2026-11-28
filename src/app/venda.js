@@ -2,11 +2,10 @@ import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { useKeepAwake } from 'expo-keep-awake';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { useApp } from '../state/app';
 import { adicionar, alternarModo, carrinhoVazio, contarFichas, decrementar, detalhar, porSetor, remover, total } from '../domain/carrinho';
 import { formatBRL } from '../domain/money';
-import { Aviso, Botao, Janela, s } from '../ui/componentes';
+import { Aviso, Botao, Bordas, Janela, s } from '../ui/componentes';
 import { SyncBadge } from '../ui/SyncBadge';
 import { cores, espaco } from '../ui/tema';
 import { protegida } from '../ui/protegida';
@@ -85,7 +84,7 @@ function Venda() {
   const passaDoTreino = Boolean(treino && nFichas > treino.restantes);
 
   return (
-    <SafeAreaView style={s.tela} edges={['top', 'bottom']}>
+    <Bordas>
       <View style={[s.cabecalho, { paddingVertical: espaco(2) }]}>
         <View style={{ flex: 1 }}>
           <Text style={[s.titulo, { fontSize: 17 }]} numberOfLines={1}>{catalogo.evento.nome}</Text>
@@ -150,7 +149,7 @@ function Venda() {
           <Botao titulo="Fechar" style={{ flex: 1 }} onPress={() => setVerCarrinho(false)} />
         </View>
       </Janela>
-    </SafeAreaView>
+    </Bordas>
   );
 }
 

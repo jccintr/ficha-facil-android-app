@@ -395,3 +395,15 @@ it('depois de desparear (ou trocar de operador), as telas que ficaram na pilha n
   expect((await renderizar(<Balcao />)).toJSON()).toBeNull();
   expect(require('../src/app/venda').default.displayName).toBe('Protegida(Venda)');
 });
+
+it('a faixa da barra de status tem a cor do cabeçalho (ou do fundo, sem cabeçalho)', async () => {
+  const { Tela } = require('../src/ui/componentes');
+  const { cores } = require('../src/ui/tema');
+  const { StyleSheet } = require('react-native');
+  const cor = (json) => StyleSheet.flatten(json.props.style).backgroundColor;
+  const com = await renderizar(<Tela titulo="Menu" />);
+  expect(cor(com.toJSON())).toBe(cores.superficie);
+  com.unmount();
+  const sem = await renderizar(<Tela />);
+  expect(cor(sem.toJSON())).toBe(cores.fundo);
+});
