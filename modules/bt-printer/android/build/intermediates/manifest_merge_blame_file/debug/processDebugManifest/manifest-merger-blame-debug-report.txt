@@ -1,0 +1,24 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="expo.modules.btprinter" >
+4
+5    <uses-sdk android:minSdkVersion="24" />
+6    <!-- Android 11 ou anterior -->
+7    <uses-permission
+7-->C:\dev\projetos\ficha-facil\app\modules\bt-printer\android\src\main\AndroidManifest.xml:3:3-93
+8        android:name="android.permission.BLUETOOTH"
+8-->C:\dev\projetos\ficha-facil\app\modules\bt-printer\android\src\main\AndroidManifest.xml:3:20-63
+9        android:maxSdkVersion="30" />
+9-->C:\dev\projetos\ficha-facil\app\modules\bt-printer\android\src\main\AndroidManifest.xml:3:64-90
+10    <uses-permission
+10-->C:\dev\projetos\ficha-facil\app\modules\bt-printer\android\src\main\AndroidManifest.xml:4:3-99
+11        android:name="android.permission.BLUETOOTH_ADMIN"
+11-->C:\dev\projetos\ficha-facil\app\modules\bt-printer\android\src\main\AndroidManifest.xml:4:20-69
+12        android:maxSdkVersion="30" />
+12-->C:\dev\projetos\ficha-facil\app\modules\bt-printer\android\src\main\AndroidManifest.xml:4:70-96
+13    <!-- Android 12+: conectar a aparelhos já pareados (pedida em tempo de execução) -->
+14    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+14-->C:\dev\projetos\ficha-facil\app\modules\bt-printer\android\src\main\AndroidManifest.xml:6:3-74
+14-->C:\dev\projetos\ficha-facil\app\modules\bt-printer\android\src\main\AndroidManifest.xml:6:20-71
+15
+16</manifest>

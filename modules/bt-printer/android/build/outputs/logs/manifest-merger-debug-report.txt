@@ -1,0 +1,32 @@
+-- Merging decision tree log ---
+manifest
+ADDED from C:\dev\projetos\ficha-facil\app\modules\bt-printer\android\src\main\AndroidManifest.xml:1:1-7:12
+INJECTED from C:\dev\projetos\ficha-facil\app\modules\bt-printer\android\src\main\AndroidManifest.xml:1:1-7:12
+	package
+		INJECTED from C:\dev\projetos\ficha-facil\app\modules\bt-printer\android\src\main\AndroidManifest.xml
+	xmlns:android
+		ADDED from C:\dev\projetos\ficha-facil\app\modules\bt-printer\android\src\main\AndroidManifest.xml:1:11-69
+uses-permission#android.permission.BLUETOOTH
+ADDED from C:\dev\projetos\ficha-facil\app\modules\bt-printer\android\src\main\AndroidManifest.xml:3:3-93
+	android:maxSdkVersion
+		ADDED from C:\dev\projetos\ficha-facil\app\modules\bt-printer\android\src\main\AndroidManifest.xml:3:64-90
+	android:name
+		ADDED from C:\dev\projetos\ficha-facil\app\modules\bt-printer\android\src\main\AndroidManifest.xml:3:20-63
+uses-permission#android.permission.BLUETOOTH_ADMIN
+ADDED from C:\dev\projetos\ficha-facil\app\modules\bt-printer\android\src\main\AndroidManifest.xml:4:3-99
+	android:maxSdkVersion
+		ADDED from C:\dev\projetos\ficha-facil\app\modules\bt-printer\android\src\main\AndroidManifest.xml:4:70-96
+	android:name
+		ADDED from C:\dev\projetos\ficha-facil\app\modules\bt-printer\android\src\main\AndroidManifest.xml:4:20-69
+uses-permission#android.permission.BLUETOOTH_CONNECT
+ADDED from C:\dev\projetos\ficha-facil\app\modules\bt-printer\android\src\main\AndroidManifest.xml:6:3-74
+	android:name
+		ADDED from C:\dev\projetos\ficha-facil\app\modules\bt-printer\android\src\main\AndroidManifest.xml:6:20-71
+uses-sdk
+INJECTED from C:\dev\projetos\ficha-facil\app\modules\bt-printer\android\src\main\AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from C:\dev\projetos\ficha-facil\app\modules\bt-printer\android\src\main\AndroidManifest.xml
+INJECTED from C:\dev\projetos\ficha-facil\app\modules\bt-printer\android\src\main\AndroidManifest.xml
+	android:targetSdkVersion
+		INJECTED from C:\dev\projetos\ficha-facil\app\modules\bt-printer\android\src\main\AndroidManifest.xml
+	android:minSdkVersion
+		INJECTED from C:\dev\projetos\ficha-facil\app\modules\bt-printer\android\src\main\AndroidManifest.xml
